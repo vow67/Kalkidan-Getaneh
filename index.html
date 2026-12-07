@@ -540,6 +540,7 @@
         body.dark-theme .avatar-ring {
             box-shadow: 0 30px 80px rgba(245, 158, 11, 0.15);
         }
+        
         @keyframes spin-ring {
             0% {
                 transform: rotate(0deg);
@@ -1170,6 +1171,112 @@
             opacity: 1;
             transform: scale(1);
         }
+        
+/* =========================================
+   PROFESSIONAL PROJECT CARDS
+========================================= */
+
+.project-card {
+    position: relative;
+    min-height: 100%;
+}
+
+.project-thumb {
+    height: 190px;
+    position: relative;
+}
+
+.project-thumb > i {
+    transition: transform 0.5s ease;
+}
+
+.project-card:hover .project-thumb > i {
+    transform: scale(1.2) rotate(-8deg);
+}
+
+.project-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    padding: 5px 12px;
+    border-radius: 30px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.project-status.completed {
+    background: rgba(34, 197, 94, 0.12);
+    color: #16a34a;
+}
+
+.project-status.prototype {
+    background: rgba(59, 130, 246, 0.12);
+    color: #3b82f6;
+}
+
+.project-status.progress {
+    background: rgba(245, 158, 11, 0.12);
+    color: #d97706;
+}
+
+.project-status.academic {
+    background: rgba(139, 92, 246, 0.12);
+    color: #8b5cf6;
+}
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.project-links a {
+    text-decoration: none;
+}
+
+.project-links .btn-view {
+    padding: 9px 17px;
+}
+
+.project-links .github-link {
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+}
+
+.project-links .github-link:hover {
+    background: var(--accent);
+    color: #0f172a;
+    border-color: var(--accent);
+}
+
+.project-links .unavailable-link {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    padding: 9px 0;
+}
+
+.project-card .project-body {
+    min-height: 260px;
+}
+
+@media (max-width: 768px) {
+    .project-links {
+        flex-direction: column;
+    }
+
+    .project-links .btn-view {
+        justify-content: center;
+    }
+
+    .project-card .project-body {
+        min-height: auto;
+    }
+}
+
     </style>
 </head>
 <body>
@@ -1372,8 +1479,10 @@
         <div class="container">
             <div class="section-header reveal">
                 <span class="overline">Portfolio</span>
-                <h2>My <span>HTML Projects</span></h2>
-                <p>All of my HTML projects — click any card to open the live demo</p>
+                <h2>My <span>Projects</span></h2>
+                 <p> A collection of my software development projects,
+                  experiments, and practical solutions.
+                 </p>
             </div>
 
             <!-- Filter Bar -->
@@ -1809,376 +1918,556 @@
                 });
             });
 
-            // ============================================================
-            // 13. DYNAMIC PROJECT SYSTEM — HTML PROJECTS
-            // ============================================================
+            
+// ============================================================
+// 13. DYNAMIC PROJECT SYSTEM - KTECH PORTFOLIO
+// ============================================================
 
-            // ----- PROJECT DATA (Add your HTML project files here) -----
-            // Each project must have a .html file in the same folder (or in a 'projects/' subfolder).
-            // Example: if you have "project1.html" in the same folder, set file: "project1.html"
-            // If all your HTML projects are in a subfolder called "projects/", set file: "projects/project1.html"
-            const projectsData = [{
-                id: 1,
-                title: "E-Commerce Platform",
-                description: "A fully functional online store with product catalog, shopping cart, and user authentication.",
-                tags: ["HTML", "CSS", "JavaScript"],
-                icon: "fa-store",
-                file: "project1.html"
-            }, {
-                id: 2,
-                title: "University Chatbot",
-                description: "An interactive chatbot that answers frequently asked questions about Debre Markos University.",
-                tags: ["HTML", "CSS", "JavaScript"],
-                icon: "fa-robot",
-                file: "project2.html"
-            }, {
-                id: 3,
-                title: "Student Task Manager",
-                description: "A web-based tool to organize assignments, track deadlines, and manage study schedules.",
-                tags: ["HTML", "CSS", "JavaScript"],
-                icon: "fa-clipboard-list",
-                file: "project3.html"
-            }, {
-                id: 4,
-                title: "Hospital Management Dashboard",
-                description: "A responsive dashboard for managing patient records, appointments, and billing.",
-                tags: ["HTML", "CSS", "Bootstrap"],
-                icon: "fa-hospital",
-                file: "project4.html"
-            }, {
-                id: 5,
-                title: "Weather Forecast App",
-                description: "A weather dashboard showing live forecasts with interactive charts and location search.",
-                tags: ["HTML", "CSS", "JavaScript", "API"],
-                icon: "fa-cloud-sun",
-                file: "project5.html"
-            }, {
-                id: 6,
-                title: "Library Management System",
-                description: "A web interface for managing book inventory, member records, and borrowing history.",
-                tags: ["HTML", "CSS", "JavaScript"],
-                icon: "fa-book",
-                file: "project6.html"
-            }, {
-                id: 7,
-                title: "Personal Portfolio",
-                description: "My personal portfolio website showcasing my skills, projects, and contact information.",
-                tags: ["HTML", "CSS", "JavaScript"],
-                icon: "fa-user",
-                file: "project7.html"
-            }, {
-                id: 8,
-                title: "Expense Tracker",
-                description: "A tool to track daily expenses with visual charts and category-based filtering.",
-                tags: ["HTML", "CSS", "JavaScript"],
-                icon: "fa-wallet",
-                file: "project8.html"
-            }, {
-                id: 9,
-                title: "Music Player Interface",
-                description: "A beautifully designed music player with playlist management and playback controls.",
-                tags: ["HTML", "CSS", "JavaScript"],
-                icon: "fa-music",
-                file: "project9.html"
-            }, {
-                id: 10,
-                title: "Blog Platform",
-                description: "A minimal blog layout with article cards, categories, and a responsive design.",
-                tags: ["HTML", "CSS"],
-                icon: "fa-blog",
-                file: "project10.html"
-            }, {
-                id: 11,
-                title: "Food Delivery Landing Page",
-                description: "A modern landing page for a food delivery service with menu showcase and ordering UI.",
-                tags: ["HTML", "CSS", "JavaScript"],
-                icon: "fa-utensils",
-                file: "project11.html"
-            }, {
-                id: 12,
-                title: "Inventory Management Dashboard",
-                description: "A dashboard for tracking stock levels, inventory movements, and generating reports.",
-                tags: ["HTML", "CSS", "JavaScript"],
-                icon: "fa-boxes",
-                file: "project12.html"
-            }, {
-                id: 13,
-                title: "Real-time Chat UI",
-                description: "A real-time chat interface design with message bubbles, online status, and typing indicators.",
-                tags: ["HTML", "CSS", "JavaScript"],
-                icon: "fa-comments",
-                file: "project13.html"
-            }, {
-                id: 14,
-                title: "Data Visualization Dashboard",
-                description: "An interactive dashboard displaying data insights with charts and graphs using Chart.js.",
-                tags: ["HTML", "CSS", "JavaScript", "Chart.js"],
-                icon: "fa-chart-line",
-                file: "project14.html"
-            }, {
-                id: 15,
-                title: "Movie Recommendation Page",
-                description: "A movie discovery page with filters, ratings, and a responsive grid layout.",
-                tags: ["HTML", "CSS", "JavaScript"],
-                icon: "fa-film",
-                file: "project15.html"
-            }, {
-                id: 16,
-                title: "Online Voting System",
-                description: "A secure voting platform with candidate profiles, real-time results, and admin panel.",
-                tags: ["HTML", "CSS", "JavaScript"],
-                icon: "fa-vote-yea",
-                file: "project16.html"
-            }, {
-                id: 17,
-                title: "Real-time Stock Tracker",
-                description: "A live stock price tracker with interactive candlestick charts and search functionality.",
-                tags: ["HTML", "CSS", "JavaScript", "API"],
-                icon: "fa-chart-bar",
-                file: "project17.html"
-            }, {
-                id: 18,
-                title: "Fitness Tracker Dashboard",
-                description: "A fitness dashboard for tracking workouts, steps, calories, and progress over time.",
-                tags: ["HTML", "CSS", "JavaScript"],
-                icon: "fa-dumbbell",
-                file: "project18.html"
-            }, {
-                id: 19,
-                title: "Task Automation UI",
-                description: "A control panel for scheduling and monitoring automated scripts and workflows.",
-                tags: ["HTML", "CSS", "JavaScript"],
-                icon: "fa-robot",
-                file: "project19.html"
-            }, {
-                id: 20,
-                title: "Social Media Dashboard",
-                description: "A unified dashboard displaying analytics and posts from multiple social platforms.",
-                tags: ["HTML", "CSS", "JavaScript"],
-                icon: "fa-share-alt",
-                file: "project20.html"
-            }, {
-                id: 21,
-                title: "File Management System",
-                description: "A file explorer interface with folder navigation, search, and batch operations.",
-                tags: ["HTML", "CSS", "JavaScript"],
-                icon: "fa-folder",
-                file: "project21.html"
-            }, {
-                id: 22,
-                title: "Quiz Application",
-                description: "An interactive quiz app with multiple-choice questions, timer, and score tracking.",
-                tags: ["HTML", "CSS", "JavaScript"],
-                icon: "fa-question-circle",
-                file: "project22.html"
-            }, {
-                id: 23,
-                title: "Payment Gateway UI",
-                description: "A payment processing interface with support for credit cards, PayPal, and digital wallets.",
-                tags: ["HTML", "CSS", "JavaScript"],
-                icon: "fa-credit-card",
-                file: "project23.html"
-            }, {
-                id: 24,
-                title: "E-Learning Platform",
-                description: "A course management platform with video streaming, enrollment, and progress tracking.",
-                tags: ["HTML", "CSS", "JavaScript"],
-                icon: "fa-chalkboard-teacher",
-                file: "project24.html"
-            }, {
-                id: 25,
-                title: "CRM System",
-                description: "A customer relationship management dashboard for sales pipelines and lead tracking.",
-                tags: ["HTML", "CSS", "JavaScript"],
-                icon: "fa-users",
-                file: "project25.html"
-            }, {
-                id: 26,
-                title: "Smart Home Controller",
-                description: "An IoT dashboard for controlling smart home devices from a single web interface.",
-                tags: ["HTML", "CSS", "JavaScript"],
-                icon: "fa-home",
-                file: "project26.html"
-            }, {
-                id: 27,
-                title: "Personal Diary App",
-                description: "A secure journaling app with date-based entries, search, and mood tracking.",
-                tags: ["HTML", "CSS", "JavaScript"],
-                icon: "fa-book-open",
-                file: "project27.html"
-            }, {
-                id: 28,
-                title: "Cryptocurrency Tracker",
-                description: "A live cryptocurrency price tracker with interactive charts and portfolio management.",
-                tags: ["HTML", "CSS", "JavaScript", "API"],
-                icon: "fa-coins",
-                file: "project28.html"
-            }, {
-                id: 29,
-                title: "Event Management System",
-                description: "A platform for organizing events, ticketing, and attendee management with real-time updates.",
-                tags: ["HTML", "CSS", "JavaScript"],
-                icon: "fa-calendar-alt",
-                file: "project29.html"
-            }, {
-                id: 30,
-                title: "AI Image Classifier UI",
-                description: "A web interface for uploading and classifying images using a pre-trained AI model.",
-                tags: ["HTML", "CSS", "JavaScript", "AI"],
-                icon: "fa-image",
-                file: "project30.html"
-            }, {
-                id: 31,
-                title: "Weather Dashboard",
-                description: "A comprehensive weather dashboard with hourly forecasts, alerts, and maps.",
-                tags: ["HTML", "CSS", "JavaScript", "API"],
-                icon: "fa-cloud-rain",
-                file: "project31.html"
-            }, {
-                id: 32,
-                title: "Task Management Tool",
-                description: "A Trello-style task board with drag-and-drop columns, labels, and due dates.",
-                tags: ["HTML", "CSS", "JavaScript"],
-                icon: "fa-tasks",
-                file: "project32.html"
-            }];
+// =============================================
+// PROJECT DATA
+// =============================================
 
-            // ============================================================
-            // CONFIG: Where are your HTML files stored?
-            // Set this to "" if they're in the same folder as this portfolio,
-            // or "projects/" if they're in a subfolder.
-            const PROJECTS_PATH = ""; // e.g., "projects/" or ""
+const projectsData = [
 
-            // ============================================================
+    {
+        id: 1,
+        title: "KTech Learning Platform",
 
-            // ----- DOM refs -----
-            const containerEl = document.getElementById('projects-container');
-            const loadMoreBtn = document.getElementById('loadMoreBtn');
-            const filterBar = document.getElementById('filterBar');
+        description:
+            "An online learning platform designed to help students learn web development through organized lessons and educational resources.",
 
-            // ----- State -----
-            let currentFilter = 'All';
-            let currentIndex = 0;
-            const perPage = 6;
+        tags: ["HTML", "CSS", "JavaScript"],
 
-            // ----- Build unique tags for filter bar -----
-            const allTags = new Set();
-            projectsData.forEach(p => p.tags.forEach(t => allTags.add(t)));
-            const tagList = ['All', ...Array.from(allTags).sort()];
+        icon: "fa-graduation-cap",
 
-            // ----- Render filter buttons -----
-            function renderFilters() {
-                filterBar.innerHTML = '';
-                tagList.forEach(tag => {
-                    const btn = document.createElement('button');
-                    btn.className = `btn-filter ${tag === currentFilter ? 'active' : ''}`;
-                    btn.textContent = tag;
-                    btn.dataset.tag = tag;
-                    btn.addEventListener('click', () => {
-                        currentFilter = tag;
-                        currentIndex = 0;
-                        renderFilters();
-                        renderProjects(0, perPage);
-                    });
-                    filterBar.appendChild(btn);
-                });
-            }
+        status: "Completed",
 
-            // ----- Render project cards (slice) -----
-            function renderProjects(start, count) {
-                const filtered = currentFilter === 'All' ?
-                    projectsData :
-                    projectsData.filter(p => p.tags.includes(currentFilter));
+        demoUrl:
+            "https://vow67.github.io/KTech-Learning-Platform/",
 
-                const end = Math.min(start + count, filtered.length);
+        githubUrl:
+            "https://github.com/vow67/KTech-Learning-Platform.git"
+    },
 
-                if (start === 0) {
-                    containerEl.innerHTML = '';
-                }
+    {
+        id: 2,
+        title: "HTML Exam Sheet",
 
-                for (let i = start; i < end; i++) {
-                    const p = filtered[i];
-                    const card = document.createElement('div');
-                    card.className = 'project-card reveal';
-                    const filePath = PROJECTS_PATH + p.file;
-                    card.innerHTML = `
-                        <div class="project-thumb" style="background: linear-gradient(145deg, var(--primary-light), #2d3a52);">
-                            <i class="fas ${p.icon}"></i>
-                            <div class="overlay-icon"><i class="fas fa-external-link-alt"></i></div>
-                        </div>
-                        <div class="project-body">
-                            <h3>${p.title}</h3>
-                            <p>${p.description}</p>
-                            <div class="tech-tags">${p.tags.map(t => `<span>${t}</span>`).join('')}</div>
-                            <div class="project-footer">
-                                <a href="${filePath}" target="_blank" class="btn-view">
-                                    <i class="fas fa-eye"></i> View Project
-                                </a>
-                            </div>
-                        </div>
-                    `;
-                    containerEl.appendChild(card);
+        description:
+            "An interactive HTML examination platform designed to help students practice and test their HTML knowledge.",
 
-                    // Re-trigger reveal observer for new cards
-                    setTimeout(() => {
-                        const obs = new IntersectionObserver((entries) => {
-                            entries.forEach(e => {
-                                if (e.isIntersecting) e.target.classList.add('visible');
-                            });
-                        }, { threshold: 0.15 });
-                        obs.observe(card);
-                    }, 50);
-                }
+        tags: ["HTML", "CSS", "JavaScript"],
 
-                // Update load more button
-                if (end < filtered.length) {
-                    loadMoreBtn.style.display = 'inline-flex';
-                    loadMoreBtn.innerHTML =
-                        `<i class="fas fa-plus-circle"></i> Load More (${filtered.length - end} remaining)`;
-                } else {
-                    loadMoreBtn.style.display = 'none';
-                }
+        icon: "fa-file-code",
 
-                currentIndex = end;
+        status: "Completed",
 
-                // Re-apply 3D tilt to new cards
-                document.querySelectorAll('.project-card').forEach(card => {
-                    card.addEventListener('mousemove', (e) => {
-                        const rect = card.getBoundingClientRect();
-                        const x = (e.clientX - rect.left) / rect.width - 0.5;
-                        const y = (e.clientY - rect.top) / rect.height - 0.5;
-                        card.style.transform =
-                            `perspective(800px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-6px) scale(1.02)`;
-                    });
-                    card.addEventListener('mouseleave', () => {
-                        card.style.transform =
-                            'perspective(800px) rotateY(0deg) rotateX(0deg) translateY(0) scale(1)';
-                    });
-                });
-            }
+        demoUrl:
+            "https://vow67.github.io/html-exam-1/",
 
-            // ----- Load more handler -----
-            loadMoreBtn.addEventListener('click', () => {
-                const filtered = currentFilter === 'All' ?
-                    projectsData :
-                    projectsData.filter(p => p.tags.includes(currentFilter));
-                renderProjects(currentIndex, perPage);
-            });
+        githubUrl: ""
+    },
 
-            // ----- Init -----
+    {
+        id: 3,
+        title: "Smart Room Monitoring System",
+
+        description:
+            "An IoT-based smart room monitoring solution that monitors temperature, humidity, light intensity, and motion using connected sensors.",
+
+        tags: ["ESP32", "IoT", "MQTT", "JavaScript"],
+
+        icon: "fa-house",
+
+        status: "Working Prototype",
+
+        demoUrl: "",
+
+        githubUrl: ""
+    },
+
+    {
+        id: 4,
+        title: "IT Helpdesk Management System",
+
+        description:
+            "A web-based helpdesk system for managing technical support requests, network installation services, and computer hardware and software support.",
+
+        tags: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
+
+        icon: "fa-headset",
+
+        status: "In Progress",
+
+        demoUrl: "",
+
+        githubUrl: ""
+    },
+
+    {
+        id: 5,
+        title: "CampusConnect",
+
+        description:
+            "A university-focused mobile application concept designed to connect students through campus services and a university marketplace.",
+
+        tags: ["Kotlin", "XML", "Firebase"],
+
+        icon: "fa-users",
+
+        status: "In Development",
+
+        demoUrl: "",
+
+        githubUrl: ""
+    },
+
+    {
+        id: 6,
+        title: "Smart Student Study Planner",
+
+        description:
+            "A mobile application designed to help students organize study schedules, manage academic tasks, and monitor learning progress.",
+
+        tags: ["Kotlin", "XML", "Firebase"],
+
+        icon: "fa-calendar-check",
+
+        status: "In Development",
+
+        demoUrl: "",
+
+        githubUrl: ""
+    },
+
+    {
+        id: 7,
+        title: "Student Result Management System",
+
+        description:
+            "An academic web application for managing student academic records, examination results, and result reporting.",
+
+        tags: ["Java", "JSP", "Servlet", "MySQL"],
+
+        icon: "fa-chart-column",
+
+        status: "Academic Project",
+
+        demoUrl: "",
+
+        githubUrl: ""
+    }
+
+];
+
+
+// =============================================
+// PROJECT CONFIGURATION
+// =============================================
+
+const containerEl =
+    document.getElementById("projects-container");
+
+const loadMoreBtn =
+    document.getElementById("loadMoreBtn");
+
+const filterBar =
+    document.getElementById("filterBar");
+
+let currentFilter = "All";
+
+let currentIndex = 0;
+
+const perPage = 6;
+
+
+// =============================================
+// PROJECT FILTER CATEGORIES
+// =============================================
+
+const allTags = new Set();
+
+projectsData.forEach(project => {
+
+    project.tags.forEach(tag => {
+
+        allTags.add(tag);
+
+    });
+
+});
+
+const tagList = [
+    "All",
+    ...Array.from(allTags).sort()
+];
+
+
+// =============================================
+// STATUS CLASS
+// =============================================
+
+function getStatusClass(status) {
+
+    if (status === "Completed") {
+        return "completed";
+    }
+
+    if (status === "Working Prototype") {
+        return "prototype";
+    }
+
+    if (status === "Academic Project") {
+        return "academic";
+    }
+
+    return "progress";
+
+}
+
+
+// =============================================
+// CREATE FILTER BUTTONS
+// =============================================
+
+function renderFilters() {
+
+    filterBar.innerHTML = "";
+
+    tagList.forEach(tag => {
+
+        const button = document.createElement("button");
+
+        button.className =
+            `btn-filter ${tag === currentFilter ? "active" : ""}`;
+
+        button.textContent = tag;
+
+        button.addEventListener("click", () => {
+
+            currentFilter = tag;
+
+            currentIndex = 0;
+
             renderFilters();
+
             renderProjects(0, perPage);
 
-            // Update the "Projects Built" stat to match the actual count
-            const projectStat = document.querySelector('.stat-item .number[data-target="30"]');
-            if (projectStat) {
-                projectStat.setAttribute('data-target', projectsData.length);
-                if (countersAnimated) {
-                    projectStat.textContent = projectsData.length;
-                }
-            }
-
         });
+
+        filterBar.appendChild(button);
+
+    });
+
+}
+
+
+// =============================================
+// CREATE PROJECT CARD
+// =============================================
+
+function createProjectCard(project) {
+
+    const card = document.createElement("div");
+
+    card.className = "project-card reveal";
+
+    // Project thumbnail
+
+    const thumbnail = document.createElement("div");
+
+    thumbnail.className = "project-thumb";
+
+    const mainIcon = document.createElement("i");
+
+    mainIcon.className = `fas ${project.icon}`;
+
+    thumbnail.appendChild(mainIcon);
+
+    const overlay = document.createElement("div");
+
+    overlay.className = "overlay-icon";
+
+    const overlayIcon = document.createElement("i");
+
+    overlayIcon.className = "fas fa-arrow-up-right-from-square";
+
+    overlay.appendChild(overlayIcon);
+
+    thumbnail.appendChild(overlay);
+
+    // Project body
+
+    const body = document.createElement("div");
+
+    body.className = "project-body";
+
+    // Project status
+
+    const status = document.createElement("span");
+
+    status.className =
+        `project-status ${getStatusClass(project.status)}`;
+
+    status.textContent = project.status;
+
+    body.appendChild(status);
+
+    // Project title
+
+    const title = document.createElement("h3");
+
+    title.textContent = project.title;
+
+    body.appendChild(title);
+
+    // Project description
+
+    const description = document.createElement("p");
+
+    description.textContent = project.description;
+
+    body.appendChild(description);
+
+    // Technology tags
+
+    const techTags = document.createElement("div");
+
+    techTags.className = "tech-tags";
+
+    project.tags.forEach(tag => {
+
+        const span = document.createElement("span");
+
+        span.textContent = tag;
+
+        techTags.appendChild(span);
+
+    });
+
+    body.appendChild(techTags);
+
+    // Project links
+
+    const links = document.createElement("div");
+
+    links.className = "project-links";
+
+    // Live demo link
+
+    if (project.demoUrl) {
+
+        const demo = document.createElement("a");
+
+        demo.href = project.demoUrl;
+
+        demo.target = "_blank";
+
+        demo.rel = "noopener noreferrer";
+
+        demo.className = "btn-view";
+
+        demo.innerHTML =
+            '<i class="fas fa-eye"></i> Live Demo';
+
+        links.appendChild(demo);
+
+    }
+
+    // GitHub link
+
+    if (project.githubUrl) {
+
+        const github = document.createElement("a");
+
+        github.href = project.githubUrl;
+
+        github.target = "_blank";
+
+        github.rel = "noopener noreferrer";
+
+        github.className = "btn-view github-link";
+
+        github.innerHTML =
+            '<i class="fab fa-github"></i> GitHub';
+
+        links.appendChild(github);
+
+    }
+
+    // No available links
+
+    if (!project.demoUrl && !project.githubUrl) {
+
+        const unavailable = document.createElement("span");
+
+        unavailable.className = "unavailable-link";
+
+        unavailable.textContent = "Project details coming soon";
+
+        links.appendChild(unavailable);
+
+    }
+
+    body.appendChild(links);
+
+    card.appendChild(thumbnail);
+
+    card.appendChild(body);
+
+    return card;
+
+}
+
+
+// =============================================
+// PROJECT 3D TILT EFFECT
+// =============================================
+
+function addProjectTilt(card) {
+
+    card.addEventListener("mousemove", event => {
+
+        const rect = card.getBoundingClientRect();
+
+        const x =
+            (event.clientX - rect.left) / rect.width - 0.5;
+
+        const y =
+            (event.clientY - rect.top) / rect.height - 0.5;
+
+        card.style.transform = `
+            perspective(800px)
+            rotateY(${x * 6}deg)
+            rotateX(${-y * 6}deg)
+            translateY(-6px)
+            scale(1.02)
+        `;
+
+    });
+
+    card.addEventListener("mouseleave", () => {
+
+        card.style.transform =
+            "perspective(800px) rotateY(0deg) rotateX(0deg) translateY(0) scale(1)";
+
+    });
+
+}
+
+
+// =============================================
+// RENDER PROJECTS
+// =============================================
+
+function renderProjects(start, count) {
+
+    const filteredProjects =
+        currentFilter === "All"
+            ? projectsData
+            : projectsData.filter(project =>
+                project.tags.includes(currentFilter)
+            );
+
+    const end = Math.min(
+        start + count,
+        filteredProjects.length
+    );
+
+    if (start === 0) {
+
+        containerEl.innerHTML = "";
+
+    }
+
+    for (let i = start; i < end; i++) {
+
+        const project = filteredProjects[i];
+
+        const card = createProjectCard(project);
+
+        containerEl.appendChild(card);
+
+        // Reveal animation
+
+        observer.observe(card);
+
+        // 3D tilt
+
+        addProjectTilt(card);
+
+    }
+
+    // Load more button
+
+    if (end < filteredProjects.length) {
+
+        loadMoreBtn.style.display = "inline-flex";
+
+        loadMoreBtn.innerHTML = `
+            <i class="fas fa-plus-circle"></i>
+            Load More (${filteredProjects.length - end} remaining)
+        `;
+
+    } else {
+
+        loadMoreBtn.style.display = "none";
+
+    }
+
+    currentIndex = end;
+
+}
+
+
+// =============================================
+// LOAD MORE BUTTON
+// =============================================
+
+loadMoreBtn.addEventListener("click", () => {
+
+    renderProjects(currentIndex, perPage);
+
+});
+
+
+// =============================================
+// INITIALIZE PROJECT SYSTEM
+// =============================================
+
+renderFilters();
+
+renderProjects(0, perPage);
+
+
+// =============================================
+// UPDATE PROJECT STATISTICS
+// =============================================
+
+const projectStat = document.querySelector(
+    '.stat-item .number[data-target="30"]'
+);
+
+if (projectStat) {
+
+    projectStat.setAttribute(
+        "data-target",
+        projectsData.length
+    );
+
+    projectStat.textContent = "0";
+
+    const projectLabel =
+        projectStat.parentElement.querySelector(".label");
+
+    if (projectLabel) {
+
+        projectLabel.textContent = "Projects Showcased";
+
+    }
+
+}
+
     </script>
 </body>
 </html>
