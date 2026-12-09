@@ -3,14 +3,13 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kalkidan Getaneh · Ultimate 3D Portfolio</title>
+    <title>Kalkidan Getaneh | Software Engineering Portfolio</title>
     <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <!-- Three.js -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <style>
@@ -776,7 +775,11 @@
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 2.5rem;
         }
-        .project-card {
+        
+        .project-preview-image { border-radius: 0; }
+        .project-status.completed { background: rgba(34,197,94,.13); color: #16a34a; }
+        .project-body h3 { line-height: 1.25; }
+.project-card {
             background: var(--card-bg);
             backdrop-filter: blur(8px);
             border: 1px solid var(--glass-border);
@@ -803,6 +806,24 @@
             position: relative;
             overflow: hidden;
             flex-shrink: 0;
+        }
+        .project-thumb {
+            height: 205px;
+            padding: 0;
+            background: #0b1220;
+        }
+        .project-preview-image {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .55s ease;
+        }
+        .project-card:hover .project-preview-image {
+            transform: scale(1.045);
+        }
+        .project-thumb .overlay-icon {
+            z-index: 2;
         }
         .project-thumb .overlay-icon {
             position: absolute;
@@ -1045,6 +1066,80 @@
             color: var(--accent);
             transform: translateY(-3px);
         }
+
+
+        /* Reference-inspired timeline, education and credentials sections */
+        .portfolio-extra { padding: 6rem 0; position: relative; z-index: 2; background: var(--bg); }
+        .timeline-list { max-width: 900px; margin: 0 auto; display: grid; gap: 1.2rem; }
+        .timeline-item { display: grid; grid-template-columns: 190px 1fr; gap: 1.5rem; padding: 1.6rem; border: 1px solid var(--glass-border); border-radius: var(--radius-sm); background: var(--card-bg); box-shadow: var(--shadow-sm); }
+        .timeline-date { color: var(--accent); font-size: .82rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+        .timeline-item h3, .credential-note h3, .education-card h3 { margin: .25rem 0 .45rem; font-family: 'Space Grotesk', sans-serif; color: var(--text-primary); }
+        .timeline-item p, .credential-note p, .education-card p { color: var(--text-secondary); }
+        .credential-note { max-width: 900px; margin: 1.5rem auto 0; padding: 1.5rem; display: flex; align-items: flex-start; gap: 1rem; border: 1px dashed var(--accent); border-radius: var(--radius-sm); background: rgba(245,158,11,.06); }
+        .credential-note > i, .education-icon { color: var(--accent); font-size: 1.7rem; }
+                .certificate-summary {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: .8rem;
+            margin-top: 1.1rem;
+        }
+        .certificate-summary span {
+            padding: .65rem 1rem;
+            border: 1px solid var(--glass-border);
+            border-radius: 999px;
+            background: var(--card-bg);
+            color: var(--text-primary);
+            font-size: .9rem;
+        }
+        .certificate-summary strong { color: var(--accent); font-size: 1.1rem; }
+        .udacity-certificate-visual {
+            min-height: 180px;
+            padding: 1.3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: .45rem;
+            color: #0f2942;
+            background: linear-gradient(135deg, #f8fafc, #dbeafe 55%, #ccfbf1);
+            border: 8px double #0891b2;
+            text-align: center;
+        }
+        .udacity-mark { font-size: 2.1rem; font-weight: 900; color: #0891b2; line-height: 1; }
+        .udacity-word { letter-spacing: .24em; font-weight: 800; font-size: .78rem; }
+        .udacity-certificate-visual strong { margin-top: .6rem; font-size: .9rem; letter-spacing: .08em; }
+        .udacity-certificate-visual small { color: #475569; }
+        .certificate-card .certificate-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.certificate-grid { max-width: 1000px; margin: 1.7rem auto 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+        .certificate-card { padding: 1.5rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--card-bg); box-shadow: 0 12px 35px rgba(0,0,0,.08); transition: transform .25s ease, border-color .25s ease; }
+        .certificate-card:hover { transform: translateY(-5px); border-color: var(--accent); }
+        .certificate-card .cert-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; color: var(--accent); background: rgba(245,158,11,.12); font-size: 1.3rem; margin-bottom: 1rem; }
+        .certificate-card h3 { margin: 0 0 .45rem; color: var(--text-primary); font-family: 'Space Grotesk', sans-serif; }
+        .certificate-card p { color: var(--text-secondary); margin: 0; line-height: 1.65; }
+        .certificate-count { display: inline-block; margin-top: .9rem; color: var(--accent); font-weight: 700; font-size: .9rem; }
+        .certificate-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1rem; }
+        .certificate-verify-link { display: inline-flex; align-items: center; gap: .45rem; padding: .65rem .9rem; border: 1px solid var(--accent); border-radius: 9px; color: var(--accent); font-weight: 700; font-size: .88rem; text-decoration: none; transition: background .2s ease, color .2s ease; }
+        .certificate-verify-link:hover { background: var(--accent); color: #fff; }
+
+        .certificate-preview-card { overflow: hidden; }
+        .certificate-image-link { display: block; margin: -1.5rem -1.5rem 1.2rem; overflow: hidden; background: #eef2ff; }
+        .certificate-image-link img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .35s ease; }
+        .certificate-image-link:hover img { transform: scale(1.04); }
+        .certificate-preview-card .cert-icon { margin-bottom: .8rem; }
+        .certificate-note { max-width: 1000px; margin: 1rem auto 0; color: var(--text-secondary); font-size: .9rem; line-height: 1.6; }
+        .contact-direct-note { margin-top: 1.2rem; padding: 1rem 1.1rem; border-radius: 12px; background: rgba(245,158,11,.08); border: 1px solid var(--border); color: var(--text-secondary); }
+        .contact-form label { display: block; margin: .8rem 0 .35rem; color: var(--text-primary); font-weight: 600; font-size: .92rem; }
+        .contact-form input, .contact-form textarea { width: 100%; }
+        .contact-form input:focus-visible, .contact-form textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        @media (max-width: 768px) { .certificate-grid { grid-template-columns: 1fr; } }
+        .education-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+        .education-card { padding: 1.8rem; border-radius: var(--radius); }
+        .education-icon { width: 54px; height: 54px; display: grid; place-items: center; border-radius: 15px; background: rgba(245,158,11,.12); margin-bottom: 1.2rem; }
+        .language-row { margin: 2rem auto 0; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .8rem; }
+        .language-row h3 { margin-right: .5rem; font-family: 'Space Grotesk', sans-serif; }
+        .language-row span { padding: .45rem 1.1rem; border-radius: 30px; background: var(--card-bg); border: 1px solid var(--glass-border); color: var(--text-secondary); }
+        @media (max-width: 768px) { .timeline-item { grid-template-columns: 1fr; gap: .5rem; } .education-grid { grid-template-columns: 1fr; } .credential-note { padding: 1.1rem; } }
 
         /* ============================================================
            RESPONSIVE
@@ -1300,6 +1395,21 @@
     color: #080b16;
     transform: translateY(-4px);
 }
+    
+        /* Google sign-in for verified portfolio feedback */
+        .google-auth-panel {
+            margin: 0 0 1.25rem;
+            padding: 1.25rem;
+            border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 14px;
+            background: rgba(255,255,255,0.035);
+        }
+        .google-auth-panel p { margin: 0 0 0.9rem; }
+        .google-auth-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+        .google-auth-button { cursor: pointer; }
+        .google-auth-user { margin-top: 0.8rem !important; font-size: 0.92rem; overflow-wrap: anywhere; }
+        .contact-form[hidden] { display: none !important; }
+        .contact-form input[readonly] { opacity: 0.85; cursor: not-allowed; }
     </style>
 </head>
 <body>
@@ -1329,6 +1439,8 @@
                     <li><a href="#about">About</a></li>
                     <li><a href="#skills">Skills</a></li>
                     <li><a href="#projects">Projects</a></li>
+                    <li><a href="#certifications">Learning</a></li>
+                    <li><a href="#education">Education</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
             </nav>
@@ -1336,7 +1448,7 @@
                 <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
                     <i class="fas fa-moon"></i>
                 </button>
-                <div class="hamburger" id="hamburger">
+                <div class="hamburger" id="hamburger" role="button" tabindex="0" aria-label="Open navigation menu">
                     <i class="fas fa-bars"></i>
                 </div>
             </div>
@@ -1362,7 +1474,9 @@
                 </p>
                 <div class="hero-buttons">
                     <a href="#projects" class="btn btn-primary"><i class="fas fa-code"></i> View Work</a>
+                    <a href="https://github.com/vow67" class="btn btn-outline" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
                     <a href="#contact" class="btn btn-accent"><i class="fas fa-paper-plane"></i> Let's Talk</a>
+                    <a href="KALKIDAN GETANEH.pdf" class="btn btn-outline" download><i class="fas fa-download"></i> Download CV</a>
                 </div>
             </div>
             <div class="hero-visual">
@@ -1374,7 +1488,7 @@
                     </div>
                 </div>
                 <div class="floating-badge" style="top: 8%; right: -6%;">
-                    <i class="fas fa-code"></i> 30+ Projects
+                    <i class="fas fa-code"></i> 16 Projects
                 </div>
                 <div class="floating-badge" style="bottom: 12%; left: -8%;">
                     <i class="fas fa-heart" style="color: #ef4444;"></i> Passionate
@@ -1409,33 +1523,143 @@
                     </p>
                     <div class="stat-grid">
                         <div class="stat-item">
-                            <div class="number" data-target="2">0</div>
-                            <div class="label">Years of Study</div>
+                            <div class="number" data-target="4">0</div>
+                            <div class="label">Year of Study</div>
                         </div>
                         <div class="stat-item">
-                            <div class="number" data-target="30">0</div>
-                            <div class="label">Projects Built</div>
+                            <div class="number" data-target="16">0</div>
+                            <div class="label">Completed Projects</div>
                         </div>
                         <div class="stat-item">
-                            <div class="number" data-target="5">0</div>
-                            <div class="label">Technologies</div>
+                            <div class="number" data-target="8">0</div>
+                            <div class="label">Core Technologies</div>
                         </div>
                     </div>
                 </div>
                 <div class="about-visual reveal">
                     <div class="about-card">
                         <h4><i class="fas fa-university"></i> Education</h4>
-                        <p>BSc in Software Engineering · Debre Markos University (2024 – present)</p>
+                        <p>BSc in Software Engineering · Debre Markos University · Fourth Year</p>
                     </div>
                     <div class="about-card">
                         <h4><i class="fas fa-bullseye"></i> Focus Areas</h4>
-                        <p>Full-stack web development · Mobile apps · AI/ML fundamentals · System design</p>
+                        <p>Full-stack web development · Android development · Firebase · Machine Learning fundamentals · System design</p>
                     </div>
                     <div class="about-card">
                         <h4><i class="fas fa-rocket"></i> Ambition</h4>
                         <p>To build technology that empowers communities and drives Ethiopia's digital economy forward.</p>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== LEARNING TIMELINE ===== -->
+    <section class="portfolio-extra" id="certifications">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="overline">My Journey</span>
+                <h2>Learning <span>Timeline</span></h2>
+                <p>Completed learning achievements, professional training and project-based certificates.</p>
+                <div class="certificate-summary"><span><strong>7</strong> E-Learning Certificates</span><span><strong>1</strong> Udacity Certificate</span></div>
+            </div>
+            <div class="timeline-list">
+                <article class="timeline-item reveal">
+                    <span class="timeline-date">2024 – Present</span>
+                    <div><h3>BSc Software Engineering</h3><p>Studying Software Engineering at Debre Markos University, building foundations in programming, databases, software design, and system development.</p></div>
+                </article>
+                <article class="timeline-item reveal">
+                    <span class="timeline-date">Project Based Learning</span>
+                    <div><h3>Web & Full-Stack Development</h3><p>Building practical projects with HTML, CSS, JavaScript, PHP, MySQL, REST APIs, and React.</p></div>
+                </article>
+                <article class="timeline-item reveal">
+                    <span class="timeline-date">Ongoing</span>
+                    <div><h3>Android & Emerging Technologies</h3><p>Developing Android applications with Kotlin, XML, and Firebase while exploring machine learning and embedded systems.</p></div>
+                </article>
+            </div>
+            <!-- <div class="certificate-grid">
+                <article class="certificate-card certificate-preview-card reveal">
+                    <a class="certificate-image-link" href="certificates/e-she-ce104-set-goals-time.jpg" target="_blank" rel="noopener noreferrer" aria-label="View certificate: Set Goals to Manage Your Time">
+                        <img src="certificates/e-she-ce104-set-goals-time.jpg" alt="e-SHE certificate for CE104 Set Goals to Manage Your Time">
+                    </a>
+                    <div class="cert-icon"><i class="fas fa-award"></i></div>
+                    <h3>Set Goals to Manage Your Time</h3>
+                    <p>e-SHE · CE104 · Ministry of Education</p>
+                    <a class="certificate-count" href="certificates/e-she-ce104-set-goals-time.jpg" target="_blank" rel="noopener noreferrer">View certificate <i class="fas fa-external-link-alt"></i></a>
+                    <div class="certificate-actions">
+                        <a class="certificate-verify-link" href="https://lms.courses.ethernet.edu.et/" target="_blank" rel="noopener noreferrer">
+                            <i class="fas fa-shield-alt"></i> Open e-SHE portal
+                        </a>
+                    </div> 
+                </article>
+                <article class="certificate-card certificate-preview-card reveal">
+                    <a class="certificate-image-link" href="certificates/e-she-ce106-online-safety.jpg" target="_blank" rel="noopener noreferrer" aria-label="View certificate: Keeping Yourself Safe Online">
+                        <img src="certificates/e-she-ce106-online-safety.jpg" alt="e-SHE certificate for CE106 Keeping Yourself Safe Online">
+                    </a>
+                    <div class="cert-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Keeping Yourself Safe Online</h3>
+                    <p>e-SHE · CE106 · Ministry of Education</p>
+                    <a class="certificate-count" href="certificates/e-she-ce106-online-safety.jpg" target="_blank" rel="noopener noreferrer">View certificate <i class="fas fa-external-link-alt"></i></a>
+                    <div class="certificate-actions">
+                        <a class="certificate-verify-link" href="https://lms.courses.ethernet.edu.et/certificates/34138175df1343a0a83833e8ec083bcc" target="_blank" rel="noopener noreferrer">
+                            <i class="fas fa-check-circle"></i> Verify certificate
+                        </a>
+                    </div>
+                </article>
+                <article class="certificate-card certificate-preview-card reveal">
+                    <div class="udacity-certificate-visual" role="img" aria-label="Udacity certificate preview">
+                        <span class="udacity-mark">U</span>
+                        <span class="udacity-word">UDACITY</span>
+                        <strong>PROJECT COMPLETION</strong>
+                        <small>Verified learning achievement</small>
+                    </div>
+                    <div class="cert-icon"><i class="fas fa-laptop-code"></i></div>
+                    <h3>Udacity Project Certificate</h3>
+                    <p>Udacity · Completed project-based learning</p>
+                    <div class="certificate-actions">
+                        <a class="certificate-verify-link" href="https://confirm.udacity.com/" target="_blank" rel="noopener noreferrer">
+                            <i class="fas fa-shield-alt"></i> Verify on Udacity
+                        </a>
+                        <a class="certificate-count" href="https://www.udacity.com/" target="_blank" rel="noopener noreferrer">Udacity website <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                </article>
+            </div>
+            <p class="certificate-note">Seven e-learning certificates and a Udacity project certificate completed. The two e-SHE certificate images currently included can be opened by clicking them. Udacity provides a unique public verification link for each credential from the learner's certificate page.</p>
+        </div>
+    </section>-->
+
+    <!-- ===== EDUCATION & EXPERIENCE ===== -->
+    <section class="portfolio-extra education-section" id="education">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="overline">Academic Background</span>
+                <h2>Education & <span>Experience</span></h2>
+                <p>My academic foundation and practical project experience.</p>
+            </div>
+            <div class="education-grid">
+                <article class="education-card glass-card reveal">
+                    <div class="education-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <span class="timeline-date">2024 – Present</span>
+                    <h3>Debre Markos University</h3>
+                    <p><strong>Bachelor of Science in Software Engineering</strong></p>
+                    <p>Fourth-year student · Ethiopia</p>
+                </article>
+                <article class="education-card glass-card reveal">
+                    <div class="education-icon"><i class="fas fa-laptop-code"></i></div>
+                    <span class="timeline-date">Practical Work</span>
+                    <h3>Software Development Projects</h3>
+                    <p>Experience through academic and independent projects in web applications, Android development, database systems, and IoT prototypes.</p>
+                </article>
+                <article class="education-card glass-card reveal">
+                    <div class="education-icon"><i class="fas fa-bullseye"></i></div>
+                    <span class="timeline-date">Career Goal</span>
+                    <h3>Software & AI Engineering</h3>
+                    <p>Continuously improving my skills and seeking opportunities to contribute to real-world software projects and grow as an engineer.</p>
+                </article>
+            </div>
+            <div class="language-row reveal">
+                <h3>Languages</h3>
+                <span>Amharic</span><span>English</span>
             </div>
         </div>
     </section>
@@ -1526,7 +1750,7 @@
                     <i class="fas fa-plus-circle"></i> Load More
                 </button>
             </div>
-        </div>
+        <!-- </div>
         <div class="view-more-container">
     <a href="https://github.com/vow67"
        target="_blank"
@@ -1536,7 +1760,7 @@
         View More on GitHub
         <i class="fas fa-arrow-right"></i>
     </a>
-</div>
+</div> -->
     </section>
 
     <!-- ===== CONTACT ===== -->
@@ -1550,7 +1774,7 @@
             <div class="contact-wrapper">
                 <div class="contact-info reveal">
                     <h3>Let's build something <span style="color:var(--accent);">amazing</span></h3>
-                    <p>Whether you have a project in mind, a question about software engineering, or just want to connect — I'd love to hear from you.</p>
+                    <p>Have a project idea, collaboration proposal, or question? Send me a message using the contact form.</p>
                     <div class="contact-item">
                         <div class="icon-box"><i class="fas fa-envelope"></i></div>
                         <div class="info"><h4>Email</h4><p><a href="mailto:kalkidangetaneh28@gmail.com">kalkidangetaneh28@gmail.com</a></p></div>
@@ -1563,6 +1787,7 @@
                         <div class="icon-box"><i class="fas fa-map-marker-alt"></i></div>
                         <div class="info"><h4>Location</h4><p>Debre Markos, Ethiopia</p></div>
                     </div>
+                    <!-- <div class="contact-direct-note"><strong>Prefer email?</strong><br>Send your message directly to <a href="mailto:kalbeki67@gmail.com">kalbeki67@gmail.com</a>.</div> -->
                     <div class="social-links">
                         <a href="https://github.com/vow67" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
                         <a href="https://x.com/kalgech" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><i class="fab fa-twitter"></i></a>
@@ -1570,11 +1795,17 @@
                         <a href="https://t.me/Kalg29" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
                     </div>
                 </div>
-                <form class="contact-form reveal" id="contactForm">
-                    <input type="text" id="contactName" name="from_name" placeholder="Your Name" autocomplete="name" required />
-                    <input type="email" id="contactEmail" name="from_email" placeholder="Your Email" autocomplete="email" required />
-                    <input type="text" id="contactSubject" name="subject" placeholder="Subject" required />
-                    <textarea id="contactMessage" name="message" placeholder="Your Message" required></textarea>
+                <form class="contact-form reveal" id="contactForm" action="https://formspree.io/f/xqpbebzv" method="POST">
+                    <h3>Send a message</h3>
+                    <p class="form-intro">Fill in the form below. You can contact me directly without signing in.</p>
+                    <label for="contactName">Your name</label>
+                    <input type="text" id="contactName" name="name" placeholder="Enter your name" autocomplete="name" required />
+                    <label for="contactEmail">Your email</label>
+                    <input type="email" id="contactEmail" name="email" placeholder="Enter your email address" autocomplete="email" required />
+                    <label for="contactSubject">Subject</label>
+                    <input type="text" id="contactSubject" name="_subject" placeholder="What would you like to discuss?" maxlength="120" required />
+                    <label for="contactMessage">Your message</label>
+                    <textarea id="contactMessage" name="message" placeholder="Write your message here..." minlength="10" maxlength="5000" rows="6" required></textarea>
                     <button type="submit" class="btn btn-primary" id="contactSubmit">
                         <i class="fas fa-paper-plane"></i> <span>Send Message</span>
                     </button>
@@ -1645,7 +1876,7 @@
 
             const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
             renderer.setSize(window.innerWidth, window.innerHeight);
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.6));
             container.appendChild(renderer.domElement);
 
             const ambientLight = new THREE.AmbientLight(0x404060);
@@ -1657,51 +1888,139 @@
             backLight.position.set(-1, -1, -1);
             scene.add(backLight);
 
-            const geometry = new THREE.TorusKnotGeometry(1.2, 0.4, 128, 16);
-            const material = new THREE.MeshPhongMaterial({
-                color: 0xf59e0b,
-                emissive: 0x0f172a,
-                roughness: 0.3,
-                metalness: 0.7,
-                transparent: true,
-                opacity: 0.85,
-            });
-            const knot = new THREE.Mesh(geometry, material);
-            scene.add(knot);
+            // A polished 3D laptop workspace: a glowing code screen, keyboard and orbiting nodes.
+            const laptopGroup = new THREE.Group();
+            scene.add(laptopGroup);
 
-            const wireMat = new THREE.MeshBasicMaterial({
-                color: 0x94a3b8,
-                wireframe: true,
-                transparent: true,
-                opacity: 0.2
+            const laptopMetal = new THREE.MeshPhysicalMaterial({
+                color: 0x24344f, metalness: 0.82, roughness: 0.24,
+                clearcoat: 1, clearcoatRoughness: 0.18
             });
-            const wireKnot = new THREE.Mesh(geometry, wireMat);
-            wireKnot.scale.set(1.01, 1.01, 1.01);
-            knot.add(wireKnot);
+            const laptopEdge = new THREE.MeshStandardMaterial({
+                color: 0x7dd3fc, metalness: 0.55, roughness: 0.25,
+                emissive: 0x075985, emissiveIntensity: 0.35
+            });
+            const laptopBase = new THREE.Mesh(new THREE.BoxGeometry(2.85, 0.13, 1.9), laptopMetal);
+            laptopBase.position.set(0, -0.78, 0.08);
+            laptopGroup.add(laptopBase);
+
+            const keyboard = new THREE.Mesh(
+                new THREE.BoxGeometry(1.92, 0.025, 0.78),
+                new THREE.MeshStandardMaterial({ color: 0x0b1220, metalness: 0.35, roughness: 0.5 })
+            );
+            keyboard.position.set(0, -0.695, 0.28);
+            laptopGroup.add(keyboard);
+
+            // Small key rows make the base read clearly as a laptop.
+            const keyMaterial = new THREE.MeshStandardMaterial({ color: 0x64748b, metalness: 0.25, roughness: 0.45 });
+            for (let row = 0; row < 4; row++) {
+                for (let col = 0; col < 12; col++) {
+                    const key = new THREE.Mesh(new THREE.BoxGeometry(0.105, 0.018, 0.095), keyMaterial);
+                    key.position.set(-0.84 + col * 0.153, -0.672, -0.015 + row * 0.16);
+                    laptopGroup.add(key);
+                }
+            }
+            const trackpad = new THREE.Mesh(
+                new THREE.BoxGeometry(0.58, 0.018, 0.35),
+                new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.45, roughness: 0.32 })
+            );
+            trackpad.position.set(0, -0.672, 0.69);
+            laptopGroup.add(trackpad);
+
+            const screenFrame = new THREE.Mesh(new THREE.BoxGeometry(2.78, 1.78, 0.13), laptopMetal);
+            screenFrame.position.set(0, 0.18, -0.83);
+            laptopGroup.add(screenFrame);
+
+            const screenCanvas = document.createElement('canvas');
+            screenCanvas.width = 1024;
+            screenCanvas.height = 640;
+            const screenCtx = screenCanvas.getContext('2d');
+            const screenGradient = screenCtx.createLinearGradient(0, 0, 1024, 640);
+            screenGradient.addColorStop(0, '#071426');
+            screenGradient.addColorStop(1, '#14264a');
+            screenCtx.fillStyle = screenGradient;
+            screenCtx.fillRect(0, 0, 1024, 640);
+            screenCtx.fillStyle = '#1e3a5f';
+            screenCtx.fillRect(0, 0, 1024, 62);
+            ['#fb7185', '#fbbf24', '#34d399'].forEach((color, i) => {
+                screenCtx.beginPath(); screenCtx.fillStyle = color;
+                screenCtx.arc(38 + i * 34, 31, 10, 0, Math.PI * 2); screenCtx.fill();
+            });
+            screenCtx.fillStyle = '#dbeafe';
+            screenCtx.font = '600 25px Arial';
+            screenCtx.fillText('KTECH  /  DEVELOPER WORKSPACE', 150, 40);
+            const codeLines = [
+                ['const', '#c4b5fd', ' buildFuture = () => {'],
+                ['  return', '#7dd3fc', ' createAmazingSoftware();'],
+                ['};', '#fbbf24', ''],
+                ['function', '#7dd3fc', ' solveProblems() {'],
+                ['  const', '#c4b5fd', ' ideas = learn + practice;'],
+                ['  return', '#7dd3fc', ' ideas.build();'],
+                ['}', '#fbbf24', ''],
+                ['//', '#64748b', ' Learn  •  Practice  •  Build']
+            ];
+            codeLines.forEach((line, i) => {
+                const y = 145 + i * 57;
+                screenCtx.fillStyle = '#64748b'; screenCtx.font = '22px monospace';
+                screenCtx.fillText(String(i + 1).padStart(2, '0'), 48, y);
+                screenCtx.fillStyle = line[1]; screenCtx.font = 'bold 27px monospace';
+                screenCtx.fillText(line[0], 112, y);
+                screenCtx.fillStyle = '#e2e8f0'; screenCtx.font = '27px monospace';
+                screenCtx.fillText(line[2], 112 + screenCtx.measureText(line[0]).width + 5, y);
+            });
+            screenCtx.fillStyle = 'rgba(34,211,238,.12)';
+            screenCtx.fillRect(710, 110, 265, 440);
+            screenCtx.fillStyle = '#67e8f9'; screenCtx.font = 'bold 25px Arial';
+            screenCtx.fillText('PROJECT STATUS', 745, 160);
+            ['Frontend  ✓', 'Backend   ✓', 'Database  ✓', 'Deploy    ✓'].forEach((line, i) => {
+                screenCtx.fillStyle = '#dbeafe'; screenCtx.font = '22px Arial';
+                screenCtx.fillText(line, 745, 225 + i * 65);
+            });
+            const screenTexture = new THREE.CanvasTexture(screenCanvas);
+            screenTexture.encoding = THREE.sRGBEncoding;
+            const screen = new THREE.Mesh(
+                new THREE.PlaneGeometry(2.57, 1.57),
+                new THREE.MeshBasicMaterial({ map: screenTexture })
+            );
+            screen.position.set(0, 0.19, -0.755);
+            laptopGroup.add(screen);
+
+            const screenGlow = new THREE.PointLight(0x38bdf8, 1.3, 5);
+            screenGlow.position.set(0, 0.45, 0.25);
+            laptopGroup.add(screenGlow);
+            laptopGroup.rotation.x = -0.12;
+            laptopGroup.rotation.y = -0.16;
+            laptopGroup.scale.setScalar(1.12);
 
             const orbitGroup = new THREE.Group();
             scene.add(orbitGroup);
-            const shapes = [
-                new THREE.IcosahedronGeometry(0.25, 0),
-                new THREE.OctahedronGeometry(0.2, 0),
-                new THREE.TorusGeometry(0.15, 0.08, 8, 6),
-                new THREE.DodecahedronGeometry(0.18, 0)
-            ];
-            const colors = [0xfbbf24, 0xf59e0b, 0xef4444, 0x3b82f6];
+            const ringMaterialA = new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.72 });
+            const ringMaterialB = new THREE.MeshBasicMaterial({ color: 0xa78bfa, transparent: true, opacity: 0.62 });
+            const ringA = new THREE.Mesh(new THREE.TorusGeometry(2.15, 0.016, 12, 180), ringMaterialA);
+            const ringB = new THREE.Mesh(new THREE.TorusGeometry(2.45, 0.012, 10, 180), ringMaterialB);
+            ringA.rotation.set(1.0, 0.35, 0.25);
+            ringB.rotation.set(0.35, 1.05, -0.35);
+            orbitGroup.add(ringA, ringB);
+
             const orbitingMeshes = [];
+            const shapes = [
+                new THREE.OctahedronGeometry(0.17, 0),
+                new THREE.TetrahedronGeometry(0.15, 0),
+                new THREE.DodecahedronGeometry(0.13, 0),
+                new THREE.IcosahedronGeometry(0.12, 0)
+            ];
+            const colors = [0x22d3ee, 0xa78bfa, 0xfbbf24, 0x34d399];
             shapes.forEach((geo, i) => {
-                const mat = new THREE.MeshPhongMaterial({
-                    color: colors[i % colors.length],
-                    emissive: 0x0f172a,
-                    roughness: 0.4,
-                    metalness: 0.3,
+                const mat = new THREE.MeshPhysicalMaterial({
+                    color: colors[i], emissive: colors[i], emissiveIntensity: 0.24,
+                    metalness: 0.5, roughness: 0.2, clearcoat: 1
                 });
                 const mesh = new THREE.Mesh(geo, mat);
                 const angle = (i / shapes.length) * Math.PI * 2;
-                const radius = 2.4;
+                const radius = 2.15 + (i % 2) * 0.2;
                 mesh.position.set(Math.cos(angle) * radius, Math.sin(angle) * radius, 0);
                 orbitGroup.add(mesh);
-                orbitingMeshes.push({ mesh, angle, radius, speed: 0.5 + i * 0.1 });
+                orbitingMeshes.push({ mesh, angle, radius, speed: 0.35 + i * 0.09 });
             });
 
             const particleCount = 1200;
@@ -1740,10 +2059,11 @@
 
             function animate() {
                 requestAnimationFrame(animate);
-                knot.rotation.x += 0.005 + (mouse3D.y * 0.008);
-                knot.rotation.y += 0.01 + (mouse3D.x * 0.008);
-                orbitGroup.rotation.z += 0.002;
-                orbitGroup.rotation.x += 0.001;
+                laptopGroup.rotation.x = -0.12 + (mouse3D.y * 0.035);
+                laptopGroup.rotation.y += 0.0018 + (mouse3D.x * 0.0015);
+                laptopGroup.position.y = Math.sin(Date.now() * 0.0008) * 0.07;
+                orbitGroup.rotation.z += 0.0015;
+                orbitGroup.rotation.y += 0.0007;
                 orbitingMeshes.forEach((item, index) => {
                     item.angle += 0.01 * item.speed;
                     const r = item.radius + Math.sin(Date.now() * 0.001 + index) * 0.2;
@@ -1771,7 +2091,7 @@
             // 5. TYPING EFFECT
             // =============================================
             const typedElement = document.getElementById('typedText');
-            const phrases = ['Software Engineer', 'Problem Solver', 'Tech Enthusiast', 'Innovation Driver'];
+            const phrases = ['Software Engineering Student', 'Full-Stack Developer', 'Android Developer', 'Tech Enthusiast'];
             let phraseIndex = 0,
                 charIndex = 0,
                 isDeleting = false,
@@ -1907,17 +2227,15 @@
             revealElements.forEach(el => observer.observe(el));
 
             // =============================================
-            // 11. CONTACT FORM
+            // 11. CONTACT FORM (FORMSPREE)
             // =============================================
-            // EmailJS contact form
             const contactForm = document.getElementById('contactForm');
             const contactStatus = document.getElementById('contactStatus');
             const contactSubmit = document.getElementById('contactSubmit');
 
-            // These values must match your EmailJS account.
-            const EMAILJS_PUBLIC_KEY = 'CzraveaO9DpF_OpaC';
-            const EMAILJS_SERVICE_ID = 'service_2e2tws3';
-            const EMAILJS_TEMPLATE_ID = 'template_911ekoo';
+            // Replace this with your Formspree form endpoint.
+            // Example: https://formspree.io/f/xxxxxxxx
+            const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xqpbebzv';
 
             function showContactStatus(message, type) {
                 if (!contactStatus) return;
@@ -1931,15 +2249,9 @@
 
                     if (!contactForm.reportValidity()) return;
 
-                    // Check that the EmailJS library and account settings are available.
-                    if (
-                        typeof emailjs === 'undefined' ||
-                        !EMAILJS_PUBLIC_KEY ||
-                        !EMAILJS_SERVICE_ID ||
-                        !EMAILJS_TEMPLATE_ID
-                    ) {
+                    if (FORMSPREE_ENDPOINT.includes('https://formspree.io/f/xqpbebzv')) {
                         showContactStatus(
-                            'The email service is not configured. Please contact me directly at kalkidangetaneh28@gmail.com.',
+                            'The contact form is not configured yet. Please email me directly at kalbeki67@gmail.com.',
                             'error'
                         );
                         return;
@@ -1952,18 +2264,24 @@
                     contactSubmit.disabled = true;
                     if (buttonText) buttonText.textContent = 'Sending...';
                     if (icon) icon.className = 'fas fa-spinner fa-spin';
-
                     contactStatus.textContent = '';
                     contactStatus.className = 'contact-status';
 
                     try {
-                        emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+                        const response = await fetch(FORMSPREE_ENDPOINT, {
+                            method: 'POST',
+                            body: new FormData(contactForm),
+                            headers: { 'Accept': 'application/json' }
+                        });
 
-                        await emailjs.sendForm(
-                            EMAILJS_SERVICE_ID,
-                            EMAILJS_TEMPLATE_ID,
-                            contactForm
-                        );
+                        const result = await response.json().catch(() => ({}));
+
+                        if (!response.ok) {
+                            const detail = result.errors
+                                ? result.errors.map(item => item.message).join(' ')
+                                : 'Please check your Formspree form settings and try again.';
+                            throw new Error(detail);
+                        }
 
                         showContactStatus(
                             'Your message was sent successfully. Thank you for contacting me!',
@@ -1971,14 +2289,11 @@
                         );
                         contactForm.reset();
                     } catch (error) {
-                        console.error('EmailJS delivery error:', error);
-
-                        const detail = error && error.text
-                            ? ` (${error.text})`
-                            : '';
-
+                        console.error('Formspree delivery error:', error);
                         showContactStatus(
-                            'Your message could not be sent. Please try again or email me directly at kalkidangetaneh28@gmail.com.' + detail,
+                            'Your message was not delivered. ' +
+                            (error.message || 'Please try again in a moment.') +
+                            ' You can email me directly at kalbeki67@gmail.com.',
                             'error'
                         );
                     } finally {
@@ -2016,136 +2331,86 @@
 // =============================================
 
 const projectsData = [
-
     {
-        id: 1,
-        title: "KTech Learning Platform",
-
-        description:
-            "An online learning platform designed to help students learn web development through organized lessons and educational resources.",
-
-        tags: ["HTML", "CSS", "JavaScript"],
-
-        icon: "fa-graduation-cap",
-
-        status: "Completed",
-
-        demoUrl:
-            "https://vow67.github.io/KTech-Learning-Platform/",
-
-        githubUrl:
-            "https://github.com/vow67/KTech-Learning-Platform.git"
+        id: 1, title: "KTech Learning Platform",
+        description: "An online learning platform that organizes web development lessons and practical learning resources for students.",
+        tags: ["HTML", "CSS", "JavaScript"], icon: "fa-graduation-cap", status: "Completed",
+        accent: "#2563eb", visual: "learning",
+        demoUrl: "https://vow67.github.io/KTech-Learning-Platform/",
+        githubUrl: "https://github.com/vow67/KTech-Learning-Platform.git"
     },
-
     {
-        id: 2,
-        title: "HTML Exam Sheet",
-
-        description:
-            "An interactive HTML examination platform designed to help students practice and test their HTML knowledge.",
-
-        tags: ["HTML", "CSS", "JavaScript"],
-
-        icon: "fa-file-code",
-
-        status: "Completed",
-
-        demoUrl:
-            "https://vow67.github.io/html-exam-1/",
-
-        githubUrl: ""
+        id: 2, title: "HTML Exam Sheet",
+        description: "An interactive HTML examination platform for practicing and testing HTML knowledge.",
+        tags: ["HTML", "CSS", "JavaScript"], icon: "fa-file-code", status: "Completed",
+        accent: "#f97316", visual: "exam", demoUrl: "https://vow67.github.io/html-exam-1/", githubUrl: ""
     },
-
     {
-        id: 3,
-        title: "Smart Room Monitoring System",
-
-        description:
-            "An IoT-based smart room monitoring solution that monitors temperature, humidity, light intensity, and motion using connected sensors.",
-
-        tags: ["ESP32", "IoT", "MQTT", "JavaScript"],
-
-        icon: "fa-house",
-
-        status: "Working Prototype",
-
-        demoUrl: "",
-
-        githubUrl: ""
+        id: 3, title: "Smart Room Monitoring System",
+        description: "An IoT smart-room prototype that monitors temperature, humidity, light intensity and motion using connected sensors.",
+        tags: ["ESP32", "IoT", "MQTT", "JavaScript"], icon: "fa-house", status: "Completed",
+        accent: "#06b6d4", visual: "iot", demoUrl: "", githubUrl: ""
     },
-
     {
-        id: 4,
-        title: "IT Helpdesk Management System",
-
-        description:
-            "A web-based helpdesk system for managing technical support requests, network installation services, and computer hardware and software support.",
-
-        tags: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
-
-        icon: "fa-headset",
-
-        status: "In Progress",
-
-        demoUrl: "",
-
-        githubUrl: ""
+        id: 4, title: "IT Helpdesk Management System",
+        description: "A web-based helpdesk system for handling technical support requests and IT service activities.",
+        tags: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"], icon: "fa-headset", status: "Completed",
+        accent: "#0ea5e9", visual: "helpdesk", demoUrl: "", githubUrl: ""
     },
-
     {
-        id: 5,
-        title: "CampusConnect",
-
-        description:
-            "A university-focused mobile application concept designed to connect students through campus services and a university marketplace.",
-
-        tags: ["Kotlin", "XML", "Firebase"],
-
-        icon: "fa-users",
-
-        status: "In Development",
-
-        demoUrl: "",
-
-        githubUrl: ""
+        id: 5, title: "CampusConnect",
+        description: "An Android campus application concept connecting students through campus services and a university marketplace.",
+        tags: ["Kotlin", "XML", "Firebase"], icon: "fa-users", status: "Completed",
+        accent: "#8b5cf6", visual: "campus", demoUrl: "", githubUrl: ""
     },
-
     {
-        id: 6,
-        title: "Smart Student Study Planner",
-
-        description:
-            "A mobile application designed to help students organize study schedules, manage academic tasks, and monitor learning progress.",
-
-        tags: ["Kotlin", "XML", "Firebase"],
-
-        icon: "fa-calendar-check",
-
-        status: "In Development",
-
-        demoUrl: "",
-
-        githubUrl: ""
+        id: 6, title: "Smart Student Study Planner",
+        description: "A mobile study planner for organizing schedules, academic tasks and learning progress.",
+        tags: ["Kotlin", "XML", "Firebase"], icon: "fa-calendar-check", status: "Completed",
+        accent: "#14b8a6", visual: "planner", demoUrl: "", githubUrl: ""
     },
-
     {
-        id: 7,
-        title: "Student Result Management System",
-
-        description:
-            "An academic web application for managing student academic records, examination results, and result reporting.",
-
-        tags: ["Java", "JSP", "Servlet", "MySQL"],
-
-        icon: "fa-chart-column",
-
-        status: "Academic Project",
-
-        demoUrl: "",
-
-        githubUrl: ""
+        id: 7, title: "Student Result Management System",
+        description: "An academic system for managing student records, examination results and result reporting.",
+        tags: ["Java", "JSP", "Servlet", "MySQL"], icon: "fa-chart-column", status: "Completed",
+        accent: "#f59e0b", visual: "results", demoUrl: "", githubUrl: ""
+    },
+    {
+        id: 8, title: "Book Site", description: "A responsive website for presenting books and reading-related content.",
+        tags: ["HTML", "CSS", "JavaScript"], icon: "fa-book-open", status: "Completed", accent: "#a855f7", visual: "books"
+    },
+    {
+        id: 9, title: "Book List", description: "A book-list interface for browsing, organizing and keeping track of books.",
+        tags: ["HTML", "CSS", "JavaScript"], icon: "fa-list", status: "Completed", accent: "#0d9488", visual: "booklist"
+    },
+    {
+        id: 10, title: "Coffee Shop", description: "A coffee shop website concept with product presentation and a customer-friendly layout.",
+        tags: ["HTML", "CSS", "JavaScript"], icon: "fa-mug-hot", status: "Completed", accent: "#b45309", visual: "coffee"
+    },
+    {
+        id: 11, title: "College Management System", description: "A college management website for presenting academic and administrative information.",
+        tags: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"], icon: "fa-school", status: "Completed", accent: "#2563eb", visual: "college"
+    },
+    {
+        id: 12, title: "To-Do List", description: "A task management application for organizing daily activities and tracking completion.",
+        tags: ["HTML", "CSS", "JavaScript"], icon: "fa-list-check", status: "Completed", accent: "#16a34a", visual: "todo"
+    },
+    {
+        id: 13, title: "Flower Shop", description: "An online flower shop interface for displaying floral products and collections.",
+        tags: ["HTML", "CSS", "JavaScript"], icon: "fa-seedling", status: "Completed", accent: "#ec4899", visual: "flowers"
+    },
+    {
+        id: 14, title: "Hospital Management System", description: "A healthcare management interface for organizing hospital information and services.",
+        tags: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"], icon: "fa-hospital", status: "Completed", accent: "#dc2626", visual: "hospital"
+    },
+    {
+        id: 15, title: "Job Search", description: "A job-search website interface for discovering and browsing employment opportunities.",
+        tags: ["HTML", "CSS", "JavaScript"], icon: "fa-briefcase", status: "Completed", accent: "#0891b2", visual: "jobs"
+    },
+    {
+        id: 16, title: "Resume Builder", description: "A browser-based resume builder that helps users enter career details and prepare a professional CV.",
+        tags: ["HTML", "CSS", "JavaScript"], icon: "fa-file-lines", status: "Completed", accent: "#7c3aed", visual: "resume"
     }
-
 ];
 
 
@@ -2260,17 +2525,36 @@ function createProjectCard(project) {
 
     card.className = "project-card reveal";
 
-    // Project thumbnail
-
+    // Project preview image: a custom illustrated interface for each project.
     const thumbnail = document.createElement("div");
-
     thumbnail.className = "project-thumb";
 
-    const mainIcon = document.createElement("i");
-
-    mainIcon.className = `fas ${project.icon}`;
-
-    thumbnail.appendChild(mainIcon);
+    const accent = project.accent || "#2563eb";
+    const safeTitle = String(project.title).replace(/[&<>"']/g, ch => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"}[ch]));
+    const variant = project.visual || "app";
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" role="img" aria-label="${safeTitle} project preview">
+      <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071426"/><stop offset="1" stop-color="#182c4b"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${accent}"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
+      <rect width="900" height="520" fill="url(#bg)"/><circle cx="790" cy="70" r="180" fill="${accent}" opacity=".12"/><circle cx="120" cy="470" r="190" fill="#38bdf8" opacity=".07"/>
+      <rect x="68" y="48" width="764" height="424" rx="24" fill="#0b1528" stroke="#64748b" stroke-opacity=".55" stroke-width="3"/>
+      <rect x="68" y="48" width="764" height="52" rx="24" fill="#1e293b"/><path d="M68 78v22h764V78" fill="#1e293b"/>
+      <circle cx="101" cy="74" r="8" fill="#fb7185"/><circle cx="128" cy="74" r="8" fill="#fbbf24"/><circle cx="155" cy="74" r="8" fill="#34d399"/>
+      <rect x="95" y="126" width="165" height="316" rx="14" fill="#14243b"/><rect x="285" y="126" width="510" height="76" rx="14" fill="url(#accent)" opacity=".92"/>
+      <rect x="310" y="151" width="220" height="12" rx="6" fill="#fff" opacity=".9"/><rect x="310" y="173" width="145" height="8" rx="4" fill="#fff" opacity=".5"/>
+      <rect x="285" y="224" width="156" height="95" rx="13" fill="#1e3a5f"/><rect x="455" y="224" width="156" height="95" rx="13" fill="#1e3a5f"/><rect x="625" y="224" width="170" height="95" rx="13" fill="#1e3a5f"/>
+      <rect x="306" y="246" width="62" height="9" rx="4" fill="${accent}"/><rect x="306" y="267" width="105" height="8" rx="4" fill="#cbd5e1" opacity=".6"/>
+      <rect x="476" y="246" width="62" height="9" rx="4" fill="#38bdf8"/><rect x="476" y="267" width="105" height="8" rx="4" fill="#cbd5e1" opacity=".6"/>
+      <rect x="647" y="246" width="62" height="9" rx="4" fill="#a78bfa"/><rect x="647" y="267" width="105" height="8" rx="4" fill="#cbd5e1" opacity=".6"/>
+      <rect x="285" y="341" width="510" height="101" rx="13" fill="#14243b"/><path d="M318 413 L380 386 L438 398 L505 360 L565 383 L635 350 L696 371 L757 338" fill="none" stroke="${accent}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="#94a3b8" opacity=".75"><rect x="118" y="151" width="91" height="9" rx="4"/><rect x="118" y="185" width="112" height="8" rx="4"/><rect x="118" y="219" width="82" height="8" rx="4"/><rect x="118" y="253" width="104" height="8" rx="4"/><rect x="118" y="287" width="75" height="8" rx="4"/></g>
+      <text x="95" y="495" fill="#e2e8f0" font-family="Arial,sans-serif" font-size="24" font-weight="700">${safeTitle}</text>
+      <rect x="715" y="482" width="117" height="28" rx="14" fill="${accent}"/><text x="773" y="502" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="14" font-weight="700">COMPLETED</text>
+    </svg>`;
+    const preview = document.createElement("img");
+    preview.className = "project-preview-image";
+    preview.alt = `${project.title} project preview`;
+    preview.loading = "lazy";
+    preview.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    thumbnail.appendChild(preview);
 
     const overlay = document.createElement("div");
 
@@ -2391,7 +2675,7 @@ function createProjectCard(project) {
 
         unavailable.className = "unavailable-link";
 
-        unavailable.textContent = "Project details coming soon";
+        unavailable.textContent = "Completed project";
 
         links.appendChild(unavailable);
 
@@ -2533,7 +2817,7 @@ renderProjects(0, perPage);
 // =============================================
 
 const projectStat = document.querySelector(
-    '.stat-item .number[data-target="30"]'
+    '.stat-item .number[data-target="16"]'
 );
 
 if (projectStat) {
@@ -2558,5 +2842,40 @@ if (projectStat) {
                     }); 
 
     </script>
+
+    <!-- Formspree contact form: no Google sign-in required -->
+    <script>
+        const contactForm = document.getElementById('contactForm');
+        const contactStatus = document.getElementById('contactStatus');
+        const contactSubmit = document.getElementById('contactSubmit');
+
+        contactForm?.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const original = contactSubmit.innerHTML;
+            contactSubmit.disabled = true;
+            contactSubmit.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            contactStatus.textContent = 'Sending your message...';
+            try {
+                const response = await fetch(contactForm.action, {
+                    method: 'POST',
+                    body: new FormData(contactForm),
+                    headers: { 'Accept': 'application/json' }
+                });
+                if (response.ok) {
+                    contactStatus.textContent = 'Thank you! Your message has been sent successfully.';
+                    contactForm.reset();
+                } else {
+                    const data = await response.json().catch(() => ({}));
+                    contactStatus.textContent = data.errors?.map(error => error.message).join(' ') || 'Sorry, your message could not be sent. Please email me directly.';
+                }
+            } catch (error) {
+                contactStatus.textContent = 'Connection error. Please try again or email me directly.';
+            } finally {
+                contactSubmit.disabled = false;
+                contactSubmit.innerHTML = original;
+            }
+        });
+    </script>
+
 </body>
 </html>
