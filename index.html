@@ -1262,7 +1262,30 @@
         min-height: auto;
     }
 }
+.view-more-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+}
 
+.view-more-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 28px;
+    border: 1px solid #00d4ff;
+    border-radius: 8px;
+    color: #00d4ff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.view-more-btn:hover {
+    background: #00d4ff;
+    color: #080b16;
+    transform: translateY(-4px);
+}
     </style>
 </head>
 <body>
@@ -1490,6 +1513,16 @@
                 </button>
             </div>
         </div>
+        <div class="view-more-container">
+    <a href="https://github.com/vow67"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="view-more-btn">
+        <i class="fab fa-github"></i>
+        View More on GitHub
+        <i class="fas fa-arrow-right"></i>
+    </a>
+</div>
     </section>
 
     <!-- ===== CONTACT ===== -->
