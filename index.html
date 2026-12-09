@@ -914,6 +914,20 @@
             color: var(--text-muted);
             margin: 0;
             font-size: 0.95rem;
+            overflow-wrap: anywhere;
+        }
+        .contact-item .info p a {
+            color: inherit;
+            transition: color 0.25s ease;
+        }
+        .contact-item .info p a:hover {
+            color: var(--accent);
+        }
+        .social-links a:focus-visible,
+        .footer-social a:focus-visible,
+        .contact-form button:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 4px;
         }
         .social-links {
             display: flex;
@@ -1539,22 +1553,21 @@
                     <p>Whether you have a project in mind, a question about software engineering, or just want to connect — I'd love to hear from you.</p>
                     <div class="contact-item">
                         <div class="icon-box"><i class="fas fa-envelope"></i></div>
-                        <div class="info"><h4>Email</h4><p>kalkidangetaneh28@gmail.com</p></div>
+                        <div class="info"><h4>Email</h4><p><a href="mailto:kalkidangetaneh28@gmail.com">kalkidangetaneh28@gmail.com</a></p></div>
                     </div>
                     <div class="contact-item">
                         <div class="icon-box"><i class="fas fa-phone-alt"></i></div>
-                        <div class="info"><h4>Phone</h4><p>+251 967859515</p></div>
+                        <div class="info"><h4>Phone</h4><p><a href="tel:+251967859515">+251 967859515</a></p></div>
                     </div>
                     <div class="contact-item">
                         <div class="icon-box"><i class="fas fa-map-marker-alt"></i></div>
                         <div class="info"><h4>Location</h4><p>Debre Markos, Ethiopia</p></div>
                     </div>
                     <div class="social-links">
-                        <a href="https://vow67.github.io/" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="@kalgech" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                        <a href="@kal_g67" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="@Kalg29" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+                        <a href="https://github.com/vow67" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://x.com/kalgech" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/kal_g67/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://t.me/Kalg29" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
                     </div>
                 </div>
                 <form class="contact-form reveal" id="contactForm">
@@ -1577,11 +1590,10 @@
             <a href="#" class="logo">Kalki<span>dan</span></a>
             <p>&copy; 2026 Kalkidan Getaneh · Debre Markos University</p>
             <div class="footer-social">
-                <a href="https://vow67.github.io/" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                <a href="@kalgech" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                <a href="@kal_g67" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                <a href="@Kalg29" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+                <a href="https://github.com/vow67" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://x.com/kalgech" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><i class="fab fa-twitter"></i></a>
+                <a href="https://www.instagram.com/kal_g67/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://t.me/Kalg29" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
             </div>
             <p style="font-size:0.8rem; opacity:0.5;">Built with <i class="fas fa-heart" style="color:var(--accent);"></i> in Ethiopia</p>
         </div>
@@ -1902,27 +1914,45 @@
             const contactStatus = document.getElementById('contactStatus');
             const contactSubmit = document.getElementById('contactSubmit');
 
-            // Replace this value with the Public Key from EmailJS > Account > General.
+            // These values must match your EmailJS account.
             const EMAILJS_PUBLIC_KEY = 'CzraveaO9DpF_OpaC';
             const EMAILJS_SERVICE_ID = 'service_2e2tws3';
             const EMAILJS_TEMPLATE_ID = 'template_911ekoo';
 
-            if (contactForm) {
-                contactForm.addEventListener('submit', async (e) => {
-                    e.preventDefault();
+            function showContactStatus(message, type) {
+                if (!contactStatus) return;
+                contactStatus.textContent = message;
+                contactStatus.className = `contact-status visible ${type}`;
+            }
+
+            if (contactForm && contactStatus && contactSubmit) {
+                contactForm.addEventListener('submit', async (event) => {
+                    event.preventDefault();
 
                     if (!contactForm.reportValidity()) return;
 
-                    if (!EMAILJS_PUBLIC_KEY) {
-                        contactStatus.textContent = 'The contact form is not fully configured yet. Please try again later.';
-                        contactStatus.className = 'contact-status visible error';
+                    // Check that the EmailJS library and account settings are available.
+                    if (
+                        typeof emailjs === 'undefined' ||
+                        !EMAILJS_PUBLIC_KEY ||
+                        !EMAILJS_SERVICE_ID ||
+                        !EMAILJS_TEMPLATE_ID
+                    ) {
+                        showContactStatus(
+                            'The email service is not configured. Please contact me directly at kalkidangetaneh28@gmail.com.',
+                            'error'
+                        );
                         return;
                     }
 
                     const buttonText = contactSubmit.querySelector('span');
-                    const originalText = buttonText.textContent;
+                    const icon = contactSubmit.querySelector('i');
+                    const originalText = buttonText ? buttonText.textContent : 'Send Message';
+
                     contactSubmit.disabled = true;
-                    buttonText.textContent = 'Sending...';
+                    if (buttonText) buttonText.textContent = 'Sending...';
+                    if (icon) icon.className = 'fas fa-spinner fa-spin';
+
                     contactStatus.textContent = '';
                     contactStatus.className = 'contact-status';
 
@@ -1935,16 +1965,26 @@
                             contactForm
                         );
 
-                        contactStatus.textContent = 'Your message has been sent successfully. Thank you for contacting me!';
-                        contactStatus.className = 'contact-status visible success';
+                        showContactStatus(
+                            'Your message was sent successfully. Thank you for contacting me!',
+                            'success'
+                        );
                         contactForm.reset();
                     } catch (error) {
                         console.error('EmailJS delivery error:', error);
-                        contactStatus.textContent = 'Sorry, your message could not be sent. Please try again or contact me by email.';
-                        contactStatus.className = 'contact-status visible error';
+
+                        const detail = error && error.text
+                            ? ` (${error.text})`
+                            : '';
+
+                        showContactStatus(
+                            'Your message could not be sent. Please try again or email me directly at kalkidangetaneh28@gmail.com.' + detail,
+                            'error'
+                        );
                     } finally {
                         contactSubmit.disabled = false;
-                        buttonText.textContent = originalText;
+                        if (buttonText) buttonText.textContent = originalText;
+                        if (icon) icon.className = 'fas fa-paper-plane';
                     }
                 });
             }
