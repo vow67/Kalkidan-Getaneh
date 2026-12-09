@@ -58,7 +58,6 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            cursor: none !important;
         }
         html {
             scroll-behavior: smooth;
@@ -77,8 +76,14 @@
         .btn,
         input,
         textarea {
-            cursor: none !important;
+            cursor: pointer;
         }
+
+        input,
+        textarea {
+            cursor: text;
+        }
+
         a {
             text-decoration: none;
             color: inherit;
@@ -174,40 +179,6 @@
         }
         body.dark-theme .mouse-glow {
             background: radial-gradient(circle, rgba(245, 158, 11, 0.15) 0%, transparent 70%);
-        }
-
-        /* ============================================================
-           CUSTOM CURSOR
-           ============================================================ */
-        .cursor-dot {
-            width: 8px;
-            height: 8px;
-            background: var(--accent);
-            border-radius: 50%;
-            position: fixed;
-            pointer-events: none;
-            z-index: 9999;
-            transform: translate(-50%, -50%);
-            transition: width 0.2s, height 0.2s, background 0.2s;
-            mix-blend-mode: difference;
-        }
-        .cursor-ring {
-            width: 40px;
-            height: 40px;
-            border: 2px solid var(--cursor-color);
-            border-radius: 50%;
-            position: fixed;
-            pointer-events: none;
-            z-index: 9998;
-            transform: translate(-50%, -50%);
-            transition: width 0.3s, height 0.3s, border-color 0.3s, background 0.3s;
-            mix-blend-mode: difference;
-        }
-        .cursor-ring.hover {
-            width: 60px;
-            height: 60px;
-            background: rgba(245, 158, 11, 0.15);
-            border-color: var(--accent);
         }
 
         /* ============================================================
@@ -1110,20 +1081,8 @@
             .stat-grid {
                 grid-template-columns: 1fr 1fr;
             }
-            .cursor-dot,
-            .cursor-ring,
             .mouse-glow {
                 display: none;
-            }
-            * {
-                cursor: auto !important;
-            }
-            a,
-            button,
-            .btn,
-            input,
-            textarea {
-                cursor: auto !important;
             }
             .filter-bar {
                 gap: 0.4rem;
@@ -1293,10 +1252,6 @@
     <!-- ===== MOUSE GLOW ===== -->
     <div class="mouse-glow" id="mouseGlow"></div>
 
-    <!-- ===== CUSTOM CURSOR ===== -->
-    <div class="cursor-dot" id="cursorDot"></div>
-    <div class="cursor-ring" id="cursorRing"></div>
-
     <!-- ===== 3D BACKGROUND ===== -->
     <div id="three-container"></div>
 
@@ -1430,7 +1385,7 @@
                 <p>Technologies and frameworks I work with regularly</p>
             </div>
             <div class="skills-grid">
-                <div class="skill-card reveal-scale">
+                <!-- <div class="skill-card reveal-scale">
                     <i class="fab fa-java"></i>
                     <span class="skill-name">Java</span>
                     <div class="skill-bar"><div class="fill" data-width="75"></div></div>
@@ -1439,6 +1394,21 @@
                     <i class="fab fa-python"></i>
                     <span class="skill-name">Python</span>
                     <div class="skill-bar"><div class="fill" data-width="70"></div></div>
+                </div> -->
+                <div class="skill-card reveal-scale">
+                    <i class="fab fa-php"></i>
+                    <span class="skill-name">PHP</span>
+                    <div class="skill-bar"><div class="fill" data-width="70"></div></div>
+                </div>
+                <div class="skill-card reveal-scale">
+                    <i class="fas fa-mobile-screen-button"></i>
+                    <span class="skill-name">Kotlin</span>
+                    <div class="skill-bar"><div class="fill" data-width="65"></div></div>
+                </div>
+                <div class="skill-card reveal-scale">
+                    <i class="fas fa-fire"></i>
+                    <span class="skill-name">Firebase</span>
+                    <div class="skill-bar"><div class="fill" data-width="65"></div></div>
                 </div>
                 <div class="skill-card reveal-scale">
                     <i class="fab fa-js"></i>
@@ -1464,11 +1434,6 @@
                     <i class="fas fa-code-branch"></i>
                     <span class="skill-name">Git &amp; GitHub</span>
                     <div class="skill-bar"><div class="fill" data-width="72"></div></div>
-                </div>
-                <div class="skill-card reveal-scale">
-                    <i class="fas fa-mobile-alt"></i>
-                    <span class="skill-name">Flutter</span>
-                    <div class="skill-bar"><div class="fill" data-width="50"></div></div>
                 </div>
             </div>
         </div>
@@ -1514,21 +1479,22 @@
                     <p>Whether you have a project in mind, a question about software engineering, or just want to connect — I'd love to hear from you.</p>
                     <div class="contact-item">
                         <div class="icon-box"><i class="fas fa-envelope"></i></div>
-                        <div class="info"><h4>Email</h4><p>kalkidan.getaneh@dmu.edu.et</p></div>
+                        <div class="info"><h4>Email</h4><p>kalkidangetaneh28@gmail.com</p></div>
                     </div>
                     <div class="contact-item">
                         <div class="icon-box"><i class="fas fa-phone-alt"></i></div>
-                        <div class="info"><h4>Phone</h4><p>+251 9XX XXX XXX</p></div>
+                        <div class="info"><h4>Phone</h4><p>+251 967859515</p></div>
                     </div>
                     <div class="contact-item">
                         <div class="icon-box"><i class="fas fa-map-marker-alt"></i></div>
                         <div class="info"><h4>Location</h4><p>Debre Markos, Ethiopia</p></div>
                     </div>
                     <div class="social-links">
-                        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://vow67.github.io/" aria-label="GitHub"><i class="fab fa-github"></i></a>
                         <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="@kalgech" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="@kal_g67" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="@Kalg29" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
                     </div>
                 </div>
                 <form class="contact-form reveal" id="contactForm">
@@ -1548,10 +1514,11 @@
             <a href="#" class="logo">Kalki<span>dan</span></a>
             <p>&copy; 2026 Kalkidan Getaneh · Debre Markos University</p>
             <div class="footer-social">
-                <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://vow67.github.io/" aria-label="GitHub"><i class="fab fa-github"></i></a>
                 <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="@kalgech" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="@kal_g67" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="@Kalg29" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
             </div>
             <p style="font-size:0.8rem; opacity:0.5;">Built with <i class="fas fa-heart" style="color:var(--accent);"></i> in Ethiopia</p>
         </div>
@@ -1594,35 +1561,7 @@
             });
 
             // =============================================
-            // 3. CUSTOM CURSOR
-            // =============================================
-            const dot = document.getElementById('cursorDot');
-            const ring = document.getElementById('cursorRing');
-            let mouseX = 0,
-                mouseY = 0;
-            let ringX = 0,
-                ringY = 0;
-
-            document.addEventListener('mousemove', (e) => {
-                mouseX = e.clientX;
-                mouseY = e.clientY;
-                dot.style.left = mouseX + 'px';
-                dot.style.top = mouseY + 'px';
-                ringX += (mouseX - ringX) * 0.15;
-                ringY += (mouseY - ringY) * 0.15;
-                ring.style.left = ringX + 'px';
-                ring.style.top = ringY + 'px';
-            });
-
-            const hoverables = document.querySelectorAll(
-                'a, button, .btn, input, textarea, .project-card, .skill-card, .about-card');
-            hoverables.forEach(el => {
-                el.addEventListener('mouseenter', () => ring.classList.add('hover'));
-                el.addEventListener('mouseleave', () => ring.classList.remove('hover'));
-            });
-
-            // =============================================
-            // 4. THREE.JS 3D ENHANCED BACKGROUND
+            // 3. THREE.JS 3D ENHANCED BACKGROUND
             // =============================================
             const container = document.getElementById('three-container');
             const scene = new THREE.Scene();
