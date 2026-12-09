@@ -1880,7 +1880,7 @@
 
                     if (!contactForm.reportValidity()) return;
 
-                    if (!EMAILJS_PUBLIC_KEY || EMAILJS_PUBLIC_KEY === 'CzraveaO9DpF_OpaC') {
+                    if (!EMAILJS_PUBLIC_KEY) {
                         contactStatus.textContent = 'The contact form is not fully configured yet. Please try again later.';
                         contactStatus.className = 'contact-status visible error';
                         return;
