@@ -2346,11 +2346,32 @@ const projectsData = [
         accent: "#f97316", visual: "exam", demoUrl: "https://vow67.github.io/html-exam-1/", githubUrl: ""
     },
     {
-        id: 3, title: "Smart Room Monitoring System",
-        description: "An IoT smart-room prototype that monitors temperature, humidity, light intensity and motion using connected sensors.",
-        tags: ["ESP32", "IoT", "MQTT", "JavaScript"], icon: "fa-house", status: "Completed",
-        accent: "#06b6d4", visual: "iot", demoUrl: "", githubUrl: ""
-    },
+    id: 3,
+    title: "Smart Room Monitoring System",
+
+    description: "An IoT-based smart room monitoring system using ESP32 and MQTT. It monitors real-time temperature, humidity, light intensity and human motion through connected sensors, with a web dashboard for displaying sensor data.",
+
+    tags: [
+        "ESP32",
+        "IoT",
+        "MQTT",
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "Embedded Systems"
+    ],
+
+    icon: "fa-house",
+    status: "Completed",
+    accent: "#06b6d4",
+    visual: "iot",
+
+    demoUrl: "https://ktech-sw.github.io/KTech-Smart-Room-Monitoring-System/",
+
+    githubUrl: "",
+
+    simulationUrl: "https://wokwi.com/projects/481446758928106497"
+},
     {
         id: 4, title: "IT Helpdesk Management System",
         description: "A web-based helpdesk system for handling technical support requests and IT service activities.",
@@ -2645,7 +2666,27 @@ function createProjectCard(project) {
         links.appendChild(demo);
 
     }
+    // Wokwi Simulation Link
 
+if (project.simulationUrl) {
+
+    const simulation = document.createElement("a");
+
+    simulation.href = project.simulationUrl;
+
+    simulation.target = "_blank";
+
+    simulation.rel = "noopener noreferrer";
+
+    simulation.className = "btn-view";
+
+    simulation.innerHTML =
+        '<i class="fas fa-microchip"></i> Wokwi Simulation';
+
+    links.appendChild(simulation);
+
+}
+   
     // GitHub link
 
     if (project.githubUrl) {
